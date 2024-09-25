@@ -67,3 +67,5 @@ The following step is to group the elementary matrices $X_i$ according to 3 cond
     
     This approach is frequently used for the automatic eigentriple grouping. It is obviuous, that the most correlated components $X_i$ have more in common than decorrelated or negatively correlated ones.
 
+### Time Series Reconstruction
+### Forecasting
