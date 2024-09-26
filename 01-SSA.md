@@ -8,7 +8,7 @@ Each subseries $[f_i, f_{i+1},...,f_i, f_{i+L-1}]$ for $i=0,1,..N-L$ forms a col
 X =
 \begin{bmatrix}
 f_0 & f_1 &f_2 & f_3 &\dots & f_{N-L}\\\
-_1 & f_2 &f_3 & f_4 &\dots & f_{N-L+1}\\\
+f_1 & f_2 &f_3 & f_4 &\dots & f_{N-L+1}\\\
 f_2 & f_3 &f_4 & f_5 &\dots & f_{N-L+2}\\\
 \vdots & \vdots &\vdots & \vdots &\vdots & \vdots\\\
 f_{L-1}& f_{L} &f_{L+1} & f_{L+2} &\dots & f_{N-1}
