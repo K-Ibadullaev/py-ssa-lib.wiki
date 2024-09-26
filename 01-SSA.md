@@ -54,7 +54,7 @@ where:
 The computation of the $i^{th}$ **elementary matrix** $X_i$ is the same as for the SVD decomposition procedure, and $`X = \sum^{d-1}_{i=0}{X_i}`$ holds as well.
 
 ### Eigentriple grouping and elementary matrix separation
-The following step is to group the elementary matrices $X_i$ according to 3 conditions, usually in 3 components(trend, seasonal, noise components):
+The following step is to group the elementary matrices $X_i$ according to 3 conditions in several components(trend, seasonal, etc):
 
 1. **Visual inspection of elementary matrices**
 
@@ -68,4 +68,40 @@ The following step is to group the elementary matrices $X_i$ according to 3 cond
     This approach is frequently used for the automatic eigentriple grouping. It is obviuous, that the most correlated components $X_i$ have more in common than decorrelated or negatively correlated ones.
 
 ### Time Series Reconstruction
+For the reconstruction of time series from the elemenatary matrices $X_i$, one needs to perform **diagonal averaging**. The resulting time series $\tilde{F}_i$ for a chosen $X_i$ is computed as averages of the corresponding anti-diagonals of the elementary matrix $X_i$. 
+
+For this purpose one makes use of the **Hankelisation linear operator**, $\hat{H}$. Application of $\hat{H}$ results in the following Hankel matrix $\widetilde{X_i}$. Thus, we get:
+```math
+\widetilde{X_i} = \hat{H} X_i
+```
+The entry $\widetilde{x}_{m, n}$ of the hankelised matrix $\widetilde{X_i}$ is defined by the following formula. For the sake of the readability we denote $s = m+n$:
+```math
+\widetilde{x}_{m, n}= 
+\begin{cases}
+    \frac{1}{s+1}\sum^{s}_{l=0}x_{l,s-l},               &  0\leq s\leq \text{L}- 1\\
+    \frac{1}{L-1}\sum^{L-1}_{l=0}x_{l,s-l},              &  \text{L} \leq s\leq \text{K} - 1\\
+    \frac{1}{K+L-s-1}\sum^{L}_{l=s-K+1}x_{l,s-l},              &   \text{K}\leq s\leq \text{K+L}- 2\\
+\end{cases}
+```
+
+Since  $\hat{H}$ is the linear operator, the following holds for a trajectory matrix $X$.
+```math
+X = \hat{H} \sum^{d-1}_{i=0} X_i = \sum^{d-1}_{i=0}\hat{H}  X_i =\sum^{d-1}_{i=0}\bar{X_i}
+```
+Since the trajectory matrix $X$ is already a Hankel matrix, it can be expressed via the sum of its elementary matrices. Therefore, it holds
+```math
+X = \sum^{d-1}_{i=0}\bar{X_i}
+```
+Subsequently, the sum of the reconstructed time series components $\tilde{F}_i$ must be equal to the original time series $F$. That is, it holds:
+```math
+F = \sum^{d-1}_{i=0}\tilde{F_i} 
+```
+Remeber, that in Python the indexing starts with 0, this why we set $d - 1$. For any other programing language due to its indexing(e.g. R) it is $d$.
+
 ### Forecasting
+There several options for the forecasting future values in SSA. In **py-ssa-lib** the ***K-Forecasting*** and
+***L-Forecasting*** are implemented
+
+#### L-Forecasting
+
+#### K-Forecasting
