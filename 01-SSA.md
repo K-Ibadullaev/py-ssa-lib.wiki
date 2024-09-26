@@ -47,6 +47,7 @@ where:
 - $X_i=\sigma_iU_iV_i^T$ is the $i^{th}$ **elementary matrix**
 
 2. __Randomized SVD__
+
    This techinque is used for the approximation of the classic SVD and primarly used for **SSA** with large $N$ and in case of **MSSA** where $X$ is high-dimensional because of stacking of trajectory matrices of each  considered time series. It reduces dimensionality of $U$ up to $L-1 \times L-1$.
   
   
@@ -92,9 +93,9 @@ Since the trajectory matrix $X$ is already a Hankel matrix, it can be expressed 
 ```math
 X = \sum^{d-1}_{i=0}\bar{X_i}
 ```
-Subsequently, the sum of the reconstructed time series components $\tilde{F}_i$ must be equal to the original time series $F$. That is, it holds:
+Subsequently, the sum of the reconstructed time series components $\vec{\tilde{F}_i}$ must be equal to the original time series $F$. That is, it holds:
 ```math
-F = \sum^{d-1}_{i=0}\tilde{F_i} 
+\vec{F} = \sum^{d-1}_{i=0}\vec{\tilde{F_i}}
 ```
 Remeber, that in Python the indexing starts with 0, this why we set $d - 1$. For any other programing language due to its indexing(e.g. R) it is $d$.
 
@@ -103,5 +104,28 @@ There several options for the forecasting future values in SSA. In **py-ssa-lib*
 ***L-Forecasting*** are implemented
 
 #### L-Forecasting
+This forecasting method relies on the signal subspace formed by ${U}^r_{j=0}$ vectors obtained via SVD for a given time series, where $r\leq d-1$. 
+
+To begin with, we denote by $\vec{y}$ the vector consisting of the last $L-1$ values of the reconstructed time series:
+```math
+\vec{y} = (f_{N-L+1},....f_{N-1})
+```
+Then we need to subset a signal space composed from the $\underline{U_j}$. Each eigenvector $\underline{U_j}$ contains the first $L-1$ coordinates, while the coordinates $L$ form another vector $\vec{\pi}$ and are denoted as $\pi_j$.
+It is important that the sum of squares of the last coordinates( denoted by $\nu$) is strictly less than one.
+That is, 
+```math
+\nu=\sum^r_j\pi_j^2<1
+```
+Subsequently, the definitions above lead us to the cornerstone of the ***L-Forecasting**, Linear Recurrence Relations Coefficients, denoted by $R_L \in \mathbb{R}^{L-1}$.
+```math
+R_L=\frac{1}{1 -\nu^2 }\sum^r_{j=0}\pi_j\underline{U_j}
+```
+Finally, one can make a one-step forecast using the formula below:
+```math
+y_{N+1} = \vec{y} R_L
+```
+
+On top of that, one can also predict iteratively $M$ future values.
+In order to forecast values for $M$ steps ahead, one should slide a window along $\vec{y}$, including recently predicted values $n+1...M$ into the vector $\vec{y}$ and leaving out the old values. This technique is implemented in **py-ssa-lib** as well.
 
 #### K-Forecasting
