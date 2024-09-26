@@ -1,5 +1,5 @@
 ## MSSA. Background.
-Descriptionc comes soon!
+Description comes soon!
 
 
 ### Construction of a trajectory matrix 
