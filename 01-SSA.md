@@ -100,8 +100,8 @@ Subsequently, the sum of the reconstructed time series components $\vec{\tilde{F
 Remeber, that in Python the indexing starts with 0, this why we set $d - 1$. For any other programing language due to its indexing(e.g. R) it is $d$.
 
 ### Forecasting
-There several options for the forecasting future values in SSA. In **py-ssa-lib** the ***K-Forecasting*** and
-***L-Forecasting*** are implemented
+There several options for the forecasting future values in SSA. In **py-ssa-lib** the **K-Forecasting** and
+**L-Forecasting** are implemented
 
 #### L-Forecasting
 This forecasting method relies on the signal subspace formed by ${U}^r_{j=0}$ vectors obtained via SVD for a given time series, where $r\leq d-1$. 
@@ -116,7 +116,7 @@ That is,
 ```math
 \nu=\sum^r_j\pi_j^2<1
 ```
-Subsequently, the definitions above lead us to the cornerstone of the ***L-Forecasting**, Linear Recurrence Relations Coefficients, denoted by $R_L \in \mathbb{R}^{L-1}$.
+Subsequently, the definitions above lead us to the cornerstone of the L-Forecasting, **Linear Recurrence Relations** coefficients, denoted by $R_L \in \mathbb{R}^{L-1}$.
 ```math
 R_L=\frac{1}{1 -\nu^2 }\sum^r_{j=0}\pi_j\underline{U_j}
 ```
