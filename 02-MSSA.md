@@ -38,7 +38,7 @@ where:
 
 - $U$ is an $L \times L$ unitary matrix containing the orthonormal set of __left singular vectors__ of  $X$ as columns
 - $\Sigma$ is an $L \times K$ rectangular diagonal matrix containing __singular values__ of $X$ in the descending order 
-- $V^T$ is an $K \times K$ unitary matrix containing the orthonormal set of __right singular vectors__ of $X$ as columns.
+- $V^T$ is an $Ks \times Ks$ unitary matrix containing the orthonormal set of __right singular vectors__ of $X$ as columns.
 
 The SVD of the trajectory matrix can be also formulated as follows:
 ```math
@@ -56,7 +56,7 @@ where:
 
 2. __Randomized SVD__
 
-   This techinque is used for the approximation of the classic SVD and primarly used for **SSA** with large $N$ and in case of **MSSA** where $X$ is high-dimensional because of stacking of trajectory matrices of each  considered time series. It reduces dimensionality of $U$ up to $L-1 \times L-1$.
+   This techinque is used for the approximation of the classic SVD and primarly used for **SSA** with large $N$ and in the case of **MSSA** where $X$ is high-dimensional because of stacking of trajectory matrices of each  considered time series. The main purpose of this technique is to reduce the dimensionality of $U$ and $V$.
 
 ### Eigentriple grouping and elementary matrix separation
 ### Time Series Reconstruction
