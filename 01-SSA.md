@@ -55,7 +55,7 @@ where:
 The computation of the $i^{th}$ **elementary matrix** $X_i$ is the same as for the SVD decomposition procedure, and $`X = \sum^{d-1}_{i=0}{X_i}`$ holds as well.
 
 ### Eigentriple grouping and elementary matrix separation
-The following step is to group the elementary matrices $X_i$ according to 3 conditions in several components(trend, seasonal, etc):
+On this step we perform an eigentriple grouping to decompose time series into several components. We make use of one or several techniques listed below:
 
 1. **Visual inspection of elementary matrices**
 
