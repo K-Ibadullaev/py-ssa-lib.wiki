@@ -1,4 +1,4 @@
-## SSA. Background.
+
 ### Construction of Trajectory Matrix 
 One starts the SSA with the construction of trajectory matrix $X$, which columns represent lagged vectors, i.e each columns is a shifted version of the original time series.
 The main parameters here are $N$-the length of the original time series, $L$ - **window size** and $2 \leq L \leq N/2$ and $L \in \mathbb{N} $. 
