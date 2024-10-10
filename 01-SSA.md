@@ -48,7 +48,7 @@ where:
 
 2. __Randomized SVD__
 
-   This techinque is used for the approximation of the classic SVD and primarly used for **SSA** with large $N$ and in case of **MSSA** where $X$ is high-dimensional because of stacking of trajectory matrices of each  considered time series. It reduces dimensionality of $U$ up to $L-1 \times L-1$.
+   This techinque is used for the approximation of the classic SVD and primarly used for **SSA** with large $N$ and in case of **MSSA** where $X$ is high-dimensional because of stacking of trajectory matrices of each  considered time series. The main purpose of this technique is to reduce the dimensionality of $U$ and $V$.
   
   
 
