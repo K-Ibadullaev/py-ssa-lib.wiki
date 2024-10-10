@@ -18,7 +18,7 @@ f_{L-1}& f_{L} &f_{L+1} & f_{L+2} &\dots & f_{N-1}
 It is clear that the elements of the anti-diagonals are equal. This a **Hankel** matrix.
 ### Decomposition of the Trajectory Matrix X
 
-The second step is to decompose $X$. There exist several options, here the focus set on the __SVD decomposition__ and the __Eigendecomposition__.
+The second step is to decompose $X$. There exist several options, here we focus on the __SVD decomposition__ and the __Eigendecomposition__.
 1. __SVD Decomposition__
 
 This option is used primarly when the time series is not too long, because SVD is computationally intensive algorithm. It becomes critical especially for the MSSA, where the trajectory matrix becomes extremly high-dimensional, because of  stacking of trajectory matrices for each time series.
