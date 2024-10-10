@@ -126,13 +126,15 @@ y_{N+1} = \vec{y} R_L
 ```
 
 On top of that, one can also predict iteratively $M$ future values.
-In order to forecast values for $M$ steps ahead, one should slide a window along $\vec{y}$, including recently predicted values $n+1...M$ into the vector $\vec{y}$ and leaving out the old values. This technique is implemented in **py-ssa-lib** as well.
+In order to forecast values for $M$ steps ahead, one should slide a window along $\vec{y}$, including recently predicted values $N+1...M$ into the vector $\vec{y}$ and leaving out the old values. This technique is implemented in **py-ssa-lib** as well.
 
 #### K-Forecasting
-The key difference of this forecasting method compared to L-Forecasting is that it makes use of the eigenvectors ${V}^r_{j=0}$. Let $\underline{V_j} \in R^{K-1}$  be the vectors consisting of all coordinates of the $V_{j}$ excluding the last $K$ coordinates. Then we introduce the vector of the last $K-1$ values of the recosntructed signals:
+The key difference of this forecasting method compared to L-Forecasting is that it makes use of the eigenvectors ${V}^r_{j=0}$. Let $\underline{V_j} \in R^{K-1}$  be the vectors consisting of all coordinates of the $V_{j}$ excluding the last $K$ coordinates. Then we introduce the vector of the last $K-1$ values of the reconstructed signals:
 ```math
 \vec{Z} = (f_{N-K+1},...,f_{N-1})^T
 ```
+Note, however, that in the case of the MSSA $Z$ is a matrix that comprises $K-1$ values for $s$ time series.
+
 Also, denote the chosen signal space as a matrix
 
 ```math
@@ -142,10 +144,10 @@ and collect the last coordinates of the given signal space in
 ```math
 \vec{W} = (\pi_0,\pi_1,...,\pi_r )
 ```
-In a multidimensional case(MSSA) it is necessary to assure prior to forecasting that $(I_{ss} - WW^T)^{-1}$ is invertible and $r\leq(K-1)$, where $W$ is a matrix of the size $s \times r$ and $I_{ss}$ is an   $s \times s$ identity matrix with $s$ denoting the number of time series in $Z$. However, for the SSA it simplifies to  $(1 - WW^T)^{-1}$.
+In a multidimensional case(MSSA) it is necessary to assure prior to forecasting that $(I_{ss} - WW^T)^{-1}$ is invertible and $r\leq(K-1)$, where $W$ is a matrix of the size $s \times r$ and $I_{ss}$ is an  $s \times s$ identity matrix with $s$ denoting the number of time series in $Z$. However, for the SSA it simplifies to  $(1 - WW^T)^{-1}$.
 If these conditions are satisfied then the K-Forecasting formula holds,
 ```math
 Z_{N+1} = (1 - WW^T)^{-1}WQ^TZ
 ```
 
-The forecasting values for $M$ steps ahead is very similar to the ones in the L-Forecasting, one should slide a window along $\vec{Z}$, including recently predicted values $n+1...M$ into the vector $\vec{Z}$ and leaving out the old values. This technique is implemented in **py-ssa-lib** as well.
+The forecasting values for $M$ steps ahead is very similar to the ones in the L-Forecasting, one should slide a window along $\vec{Z}$, including recently predicted values $N+1...M$ into the vector $\vec{Z}$ and leaving out the old values. This technique is implemented in **py-ssa-lib** as well.
