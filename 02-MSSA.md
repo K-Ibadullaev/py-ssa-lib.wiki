@@ -54,6 +54,8 @@ where:
   It can be regarded as the instrinsic dimensionality of the time series' trajectory space
 - $X_i=\sigma_iU_iV_i^T$ is the $i^{th}$ **elementary matrix**
 
+**Note, that the difference arises in the dimensionality of the elementary matrices. While for the SSA we obtain an elementary matrix $X_i$ of the size $L \times K$, for the MSSA we get an elementary matrix $X_i$ of the size $L \times Ks $!**
+
 2. __Randomized SVD__
 
    This techinque is used for the approximation of the classic SVD and primarly used for **SSA** with large $N$ and in the case of **MSSA** where $X$ is high-dimensional because of stacking of trajectory matrices of each  considered time series. The main purpose of this technique is to reduce the dimensionality of $U$ and $V$.
