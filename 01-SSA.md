@@ -1,5 +1,5 @@
 ## SSA. Background.
-### Construction of trajectory matrix 
+### Construction of Trajectory Matrix 
 One starts the SSA with the construction of trajectory matrix $X$, which columns represent lagged vectors, i.e each columns is a shifted version of the original time series.
 The main parameters here are $N$-the length of the original time series, $L$ - **window size** and $2 \leq L \leq N/2$ and $L \in \mathbb{N} $. 
 Each subseries $[f_i, f_{i+1},...,f_i, f_{i+L-1}]$ for $i=0,1,..N-L$ forms a column vector of the trajectory matrix $X$. Thus, one obtains a trajectory matrix $X$ of a size $L\times N-L+1$(because we start indexing with zero). The difference $K= N-L+1$, hence, denotes the number of column vectors.
@@ -54,17 +54,17 @@ where:
 
 The computation of the $i^{th}$ **elementary matrix** $X_i$ is the same as for the SVD decomposition procedure, and $`X = \sum^{d-1}_{i=0}{X_i}`$ holds as well.
 
-### Eigentriple grouping and elementary matrix separation
+### Eigentriple Grouping and Elementary Matrix Separation
 On this step we perform an eigentriple grouping to decompose time series into several components. We make use of one or several techniques listed below:
 
-1. **Visual inspection of elementary matrices**
+1. **Visual Inspection of Elementary Matrices**
 
    Matrices without patterns are referred as the trend component, while seasonal and noise components are associated with repeating patterns. The most frequent alterations of the pattern are indicators of the noise component.
-2.  **Eigenvalue importance/contribution and shape of eigenvectors $U$**
+2.  **Eigenvalue Contribution and Shape of Eigenvectors $U$**
 
     This combines considering the shape of eigenvectors $U$ and relative contribution of eigenvalues. The most important $`\sigma_i`$-s are associated with the ternd component. The related eignevectors demonstrate absence of periodicity and clear trend, while seasonal and noice components have a great deal lesser contribution and periodicity.
 
-4.  **Weighted Correlation between components**
+4.  **Weighted Correlation between Components**
     
     This approach is frequently used for the automatic eigentriple grouping. It is obviuous, that the most correlated components $X_i$ have more in common than decorrelated or negatively correlated ones.
 
