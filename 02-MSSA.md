@@ -1,5 +1,5 @@
 ## MSSA. Background.
-### Construction of trajectory matrix 
+### Construction of Trajectory Matrix 
 The first step in the MSSA is the same as for the SSA. One starts with the construction of the trajectory matrix. Although the construction procedure is quite similar, one should be aware of the size of the trajectory matrix. Let $s$ denote the number of the given time series, $N$ the length of each of $s$ time series, $L$ - **window size** and $2 \leq L \leq N/2$ and $L \in N$, $K=N-L+1$ 
 The trajectory matrix  for the MSSA results in a $L \times Ks$ matrix $X$. We simply stack the trajectory matrices $X^i$ for each of $s$ time series. The columns of the trajectory matrix $X^i$ for $i$-th time series comprise lagged versions of $i$ time series just like in SSA.
 
@@ -26,6 +26,8 @@ X =
 X^0 & X^1 & X^2 & ... & X^s
 \end{bmatrix}
 ```
+
+### Decomposition of the Trajectory Matrix X
 The second step is to decompose $X$. There exist several options, we focus on the __SVD decomposition__ and the __Eigendecomposition__.
 1. __SVD Decomposition__
 
@@ -38,7 +40,7 @@ where:
 
 - $U$ is an $L \times L$ unitary matrix containing the orthonormal set of __left singular vectors__ of  $X$ as columns
 - $\Sigma$ is an $L \times K$ rectangular diagonal matrix containing __singular values__ of $X$ in the descending order 
-- $V^T$ is an $Ks \times Ks$ unitary matrix containing the orthonormal set of __right singular vectors__ of $X$ as columns.
+- $V^T$ is a $Ks \times Ks$ unitary matrix containing the orthonormal set of __right singular vectors__ of $X$ as columns.
 
 The SVD of the trajectory matrix can be also formulated as follows:
 ```math
@@ -48,7 +50,7 @@ where:
 - $\{\sigma_i,U_i,V_i\}$ it the $i^{th}$ **eigentriple** of the SVD
 - $\sigma_i$ is the $i^{th}$  singular value, is a scaling factor that determines the **relative importance of the eigentriple**  
 - $U_i$ is a vector representing the $i^{th}$ column of $U$, which spans the **column** space of $X$
-- $`V_i`$ is a vector representing the $i^{th}$ column of $V$, which spans the **row** space of $X$
+- $V^j_i$ is a vector representing the $i^{th}$ column of $V$, which spans the **row** space of $X$. There are $Ks$ such vectors for MSSA. Every set of consequtive $K$ vectors $V^j_i$ corresponds to the time series $j$, where $j = 0,..s$
   
 - $d$, such that $d \leq L$, is a **rank** of the trajectory matrix $X$.
   It can be regarded as the instrinsic dimensionality of the time series' trajectory space
@@ -60,6 +62,19 @@ where:
 
    This techinque is used for the approximation of the classic SVD and primarly used for **SSA** with large $N$ and in the case of **MSSA** where $X$ is high-dimensional because of stacking of trajectory matrices of each  considered time series. The main purpose of this technique is to reduce the dimensionality of $U$ and $V$.
 
-### Eigentriple grouping and elementary matrix separation
+### Eigentriple Grouping and Elementary Matrix Separation
+On this step we perform an eigentriple grouping to decompose time series into several components. We make use of one or several techniques listed below:
+
+1. **Visual Inspection of Elementary Matrices for Patterns**
+
+   Matrices without patterns are referred as the trend component, while seasonal and noise components are associated with repeating patterns. The most frequent alterations of the pattern are indicators of the noise component.**Note, that in the MSSA case it might be quite inconvenient due to the dimensionality of  elementary matrices**
+2.  **Eigenvalue Contribution and Shape of Eigenvectors $U$**
+
+    This combines considering the shape of eigenvectors $U$ and relative contribution of eigenvalues. The most important $`\sigma_i`$-s are associated with the ternd component. The related eignevectors demonstrate absence of periodicity and clear trend, while seasonal and noice components have a great deal lesser contribution and periodicity.
+
+3.  **Weighted Correlation between Components**
+    
+    This approach is frequently used for the automatic eigentriple grouping. It is obviuous, that the most correlated components $X_i$ have more in common than decorrelated or negatively correlated ones.
+
 ### Time Series Reconstruction
 ### Forecasting
