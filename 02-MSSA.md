@@ -67,7 +67,7 @@ On this step we perform an eigentriple grouping to decompose time series into se
 
 1. **Visual Inspection of Elementary Matrices for Patterns**
 
-   Matrices without patterns are referred as the trend component, while seasonal and noise components are associated with repeating patterns. The most frequent alterations of the pattern are indicators of the noise component.**Note, that in the MSSA case it might be quite inconvenient due to the dimensionality of  elementary matrices**
+   Matrices without patterns are referred as the trend component, while seasonal and noise components are associated with repeating patterns. The most frequent alterations of the pattern are indicators of the noise component.**Note, that in the MSSA case it might be quite inconvenient due to the dimensionality of  elementary matrices.**
 2.  **Eigenvalue Contribution and Shape of Eigenvectors $U$**
 
     This combines considering the shape of eigenvectors $U$ and relative contribution of eigenvalues. The most important $`\sigma_i`$-s are associated with the ternd component. The related eignevectors demonstrate absence of periodicity and clear trend, while seasonal and noice components have a great deal lesser contribution and periodicity.
@@ -77,4 +77,5 @@ On this step we perform an eigentriple grouping to decompose time series into se
     This approach is frequently used for the automatic eigentriple grouping. It is obviuous, that the most correlated components $X_i$ have more in common than decorrelated or negatively correlated ones.
 
 ### Time Series Reconstruction
+
 ### Forecasting
