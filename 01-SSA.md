@@ -22,7 +22,7 @@ The second step is to decompose $X$. There exist several options, here we focus 
 1. __SVD Decomposition__
 
 This option is used primarly when the time series is not too long, because SVD is computationally intensive algorithm. It becomes critical especially for the MSSA, where the trajectory matrix becomes extremly high-dimensional, because of  stacking of trajectory matrices for each time series.
-Now, back to SVD in SSA, the formula for SVD is defined as follows:
+The formula for SVD in SSA is defined as follows:
 ```math
 X=U \Sigma V^T
 ```
