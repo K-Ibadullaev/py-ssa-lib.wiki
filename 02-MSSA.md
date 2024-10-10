@@ -1,5 +1,5 @@
 ## MSSA. Background.
-### Construction of a trajectory matrix 
+### Construction of trajectory matrix 
 The first step in the MSSA is the same as for the SSA. One starts with the construction of the trajectory matrix. Although the construction procedure is quite similar, one should be aware of the size of the trajectory matrix. Let $s$ denote the number of the given time series, $N$ the length of each of $s$ time series, $L$ - **window size** and $2 \leq L \leq N/2$ and $L \in N$, $K=N-L+1$ 
 The trajectory matrix  for the MSSA results in a $L \times Ks$ matrix $X$. We simply stack the trajectory matrices $X^i$ for each of $s$ time series. The columns of the trajectory matrix $X^i$ for $i$-th time series comprise lagged versions of $i$ time series just like in SSA.
 
