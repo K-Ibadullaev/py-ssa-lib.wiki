@@ -26,7 +26,37 @@ X =
 X^0 & X^1 & X^2 & ... & X^s
 \end{bmatrix}
 ```
+The second step is to decompose $X$. There exist several options, we focus on the __SVD decomposition__ and the __Eigendecomposition__.
+1. __SVD Decomposition__
 
+This option is used primarly when the time series is not too long, because SVD is computationally intensive algorithm. It becomes critical especially for the MSSA, where the trajectory matrix becomes extremly high-dimensional, because of  stacking of trajectory matrices for each time series.
+The formula for SVD is defined as follows:
+```math
+X=U \Sigma V^T
+```
+where:
+
+- $U$ is an $L \times L$ unitary matrix containing the orthonormal set of __left singular vectors__ of  $X$ as columns
+- $\Sigma$ is an $L \times K$ rectangular diagonal matrix containing __singular values__ of $X$ in the descending order 
+- $V^T$ is an $K \times K$ unitary matrix containing the orthonormal set of __right singular vectors__ of $X$ as columns.
+
+The SVD of the trajectory matrix can be also formulated as follows:
+```math
+X = \sum^{d-1}_{i=0}\sigma_iU_iV_i^T = \sum^{d-1}_{i=0}{X_i}
+```
+where:
+- $\{\sigma_i,U_i,V_i\}$ it the $i^{th}$ **eigentriple** of the SVD
+- $\sigma_i$ is the $i^{th}$  singular value, is a scaling factor that determines the **relative importance of the eigentriple**  
+- $U_i$ is a vector representing the $i^{th}$ column of $U$, which spans the **column** space of $X$
+- $`V_i`$ is a vector representing the $i^{th}$ column of $V$, which spans the **row** space of $X$
+  
+- $d$, such that $d \leq L$, is a **rank** of the trajectory matrix $X$.
+  It can be regarded as the instrinsic dimensionality of the time series' trajectory space
+- $X_i=\sigma_iU_iV_i^T$ is the $i^{th}$ **elementary matrix**
+
+2. __Randomized SVD__
+
+   This techinque is used for the approximation of the classic SVD and primarly used for **SSA** with large $N$ and in case of **MSSA** where $X$ is high-dimensional because of stacking of trajectory matrices of each  considered time series. It reduces dimensionality of $U$ up to $L-1 \times L-1$.
 
 ### Eigentriple grouping and elementary matrix separation
 ### Time Series Reconstruction
