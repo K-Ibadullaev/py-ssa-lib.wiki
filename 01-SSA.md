@@ -138,7 +138,7 @@ Note, however, that in the case of the MSSA $Z$ is a matrix that comprises $K-1$
 Also, denote the chosen signal space as a matrix
 
 ```math
- Q=(V_0, V_1, ..., V_r)
+ Q=(\underline{V_0}, \underline{V_1}, ..., \underline{V_r})
 ```
 and collect the last coordinates of the given signal space in 
 ```math
