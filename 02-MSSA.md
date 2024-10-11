@@ -50,7 +50,7 @@ where:
 - $\{\sigma_i,U_i,V_i\}$ it the $i^{th}$ **eigentriple** of the SVD
 - $\sigma_i$ is the $i^{th}$  singular value, is a scaling factor that determines the **relative importance of the eigentriple**  
 - $U_i$ is a vector representing the $i^{th}$ column of $U$, which spans the **column** space of $X$
-- $V^j_i$ is a vector representing the $i^{th}$ column of $V$, which spans the **row** space of $X$. There are $Ks$ such vectors for MSSA. Every set of consequtive $K$ vectors $V^j_i$ corresponds to the time series $j$, where $j = 0,..s$
+- $V_i$ is a vector representing the $i^{th}$ column of $V$, which spans the **row** space of $X$. There are $Ks$ such vectors for the MSSA. 
   
 - $d$, such that $d \leq L$, is a **rank** of the trajectory matrix $X$.
   It can be regarded as the instrinsic dimensionality of the time series' trajectory space
@@ -70,12 +70,27 @@ On this step we perform an eigentriple grouping to decompose time series into se
    Matrices without patterns are referred as the trend component, while seasonal and noise components are associated with repeating patterns. The most frequent alterations of the pattern are indicators of the noise component.**Note, that in the MSSA case it might be quite inconvenient due to the dimensionality of  elementary matrices.**
 2.  **Eigenvalue Contribution and Shape of Eigenvectors $U$**
 
-    This combines considering the shape of eigenvectors $U$ and relative contribution of eigenvalues. The most important $`\sigma_i`$-s are associated with the ternd component. The related eignevectors demonstrate absence of periodicity and clear trend, while seasonal and noice components have a great deal lesser contribution and periodicity.
+    This combines considering the shape of eigenvectors $U$ and relative contribution of eigenvalues. The most important $`\sigma_i`$-s are associated with the trend component. The related eignevectors demonstrate absence of periodicity and clear trend, while seasonal and noice components have a great deal lesser contribution and periodicity.
 
 3.  **Weighted Correlation between Components**
     
     This approach is frequently used for the automatic eigentriple grouping. It is obviuous, that the most correlated components $X_i$ have more in common than decorrelated or negatively correlated ones.
 
 ### Time Series Reconstruction
+The time series reconstruction is very similar to one for the SSA. However, one should be careful with the dimensionality of the elemenatary matrices $X_i$ as their second dimension now $Ks$, i.e a subset formed by $K$ consequtive columns in such a matrix  corresponds to an elementary sub-matrix $X^j_i$ for the time series $j$, with $j=0,...,s$. We perform then diagonal averaging separately on each of such a sub-matrix for every elementary matrix $X_i$ like we do in SSA. Every entry of sub-matrix $X^j_i$ is calculated according to the following formula:
+
+```math
+\widetilde{x}^j_{m, n}= 
+\begin{cases}
+    \frac{1}{g+1}\sum^{g}_{l=0}x_{l,g-l},               &  0\leq g\leq \text{L}- 1\\
+    \frac{1}{L-1}\sum^{L-1}_{l=0}x_{l,g-l},              &  \text{L} \leq g\leq \text{K} - 1\\
+    \frac{1}{K+L-g-1}\sum^{L}_{l=g-K+1}x_{l,g-l},              &   \text{K}\leq g\leq \text{K+L}- 2\\
+\end{cases}
+```
+For the sake of the readability, we denote $g = m+n$:
+
+The obtained result is a matrix $s \times N$ containing values for the component $i$ for all $s$ time series.
+
+
 
 ### Forecasting
