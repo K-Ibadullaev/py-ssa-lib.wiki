@@ -94,3 +94,81 @@ The obtained result is a matrix $s \times N$ containing values for the component
 
 
 ### Forecasting
+There several options for the forecasting future values in SSA. In **py-ssa-lib** the **K-Forecasting** and
+**L-Forecasting** are implemented
+
+#### L-Forecasting
+This forecasting method relies on the signal subspace formed by ${U}^r_{j=0}$ vectors obtained via SVD for a given time series, where $r\leq d-1$. 
+
+To begin with, we denote by $Y$ the vector consisting of the last $L-1$ values of the reconstructed time series:
+
+```math
+Y = \begin{bmatrix}
+f^0_{N-L+1} & \dots & f^0_{N-1} \\\
+f^1_{N-L+1} & \dots & f^1_{N-1} \\\
+f^2_{N-L+1} & \dots & f^2_{N-1} \\\
+\vdots & \vdots & \vdots  \\\
+f^s_{N-L+1} & \dots & f^s_{N-1} \\\
+\end{bmatrix}
+```
+Then we need to subset a signal space composed from the $\underline{U_j}$. Each eigenvector $\underline{U_j}$ contains the first $L-1$ coordinates, while the coordinates $L$ form another vector $\vec{\pi}$ and are denoted as $\pi_j$.
+It is important that the sum of squares of the last coordinates( denoted by $\nu$) is strictly less than one.
+That is, 
+```math
+\nu=\sum^r_j\pi_j^2<1
+```
+Subsequently, the definitions above lead us to the cornerstone of the L-Forecasting, **Linear Recurrence Relations** coefficients, denoted by $R_L \in \mathbb{R}^{L-1}$.
+```math
+R_L=\frac{1}{1 -\nu^2 }\sum^r_{j=0}\pi_j\underline{U_j}
+```
+Finally, one can make a one-step forecast using the formula below:
+```math
+\vec{Y}_{N+1} = Y R_L
+```
+
+On top of that, one can also predict iteratively $M$ future values.
+In order to forecast values for $M$ steps ahead, one should slide a window along $\vec{y}$, including recently predicted values $N+1...M$ into the $Y$ and leaving out the old values. This technique is implemented in **py-ssa-lib** as well.
+
+#### K-Forecasting
+The key difference of this forecasting method compared to L-Forecasting is that it makes use of the eigenvectors ${V}^r_{j=0}$. Let $\underline{V_j} \in R^{K-1}$  be the vectors consisting of all coordinates of the $V_{j}$ excluding the coordinates with indices $Kp$, where $p=0,...,s$. Then we introduce a matrix $Z$. This  matrix comprises $K-1$ values for $s$ time series.
+
+```math
+Z = \begin{bmatrix}
+f^0_{N-K+1} & \dots & f^0_{N-1} \\\
+f^1_{N-K+1} & \dots & f^1_{N-1} \\\
+f^2_{N-K+1} & \dots & f^2_{N-1} \\\
+\vdots & \vdots & \vdots  \\\
+f^s_{N-K+1} & \dots & f^s_{N-1} \\\
+\end{bmatrix}
+```
+
+
+
+Also, denote the chosen signal space as a matrix
+
+```math
+ Q=(\underline{V_0}, \underline{V_1}, ..., \underline{V_r})
+```
+and collect the coordinates $\pi^p_i$ with indices $Kp$, where $p=0,...,s$  and $i=0,...,r$ of the given signal space in 
+
+```math
+W = \begin{bmatrix}
+\pi^0_0 & \pi^0_1 &\dots &\pi^0_r \\\
+\pi^1_0 & \pi^1_1 &\dots &\pi^1_r \\\
+
+\vdots & \vdots & \ddots        & \vdots  \\\
+\pi^s_0 & \pi^s_1 &\dots &\pi^s_r \\\
+\end{bmatrix}
+```
+
+
+In a multidimensional case(MSSA) it is necessary to assure prior to forecasting that $(I_{ss} - WW^T)^{-1}$ is invertible and $r\leq(K-1)$, where $W$ is a matrix of the size $s \times r$ and $I_{ss}$ is an  $s \times s$ identity matrix with $s$ denoting the number of time series in $Z$. 
+If these conditions are satisfied then the K-Forecasting formula holds,
+```math
+\vec{Z}_{N+1} = (I_{ss} - WW^T)^{-1}WQ^TZ
+```
+The resulting vector $\vec{Z}_{N+1}$ contains $s$ values for every time series.
+
+The forecasting values for $M$ steps ahead is very similar to the one in the L-Forecasting, one should slide a window along the horizontal axis of $Z$, including recently predicted values $N+1...M$ into the matrix $Z$ and leaving out the old values. 
+
+**NOTE: this technique _is NOT implemented in py-ssa-lib yet_**
