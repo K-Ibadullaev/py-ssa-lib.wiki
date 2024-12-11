@@ -130,15 +130,22 @@ On top of that, one can also predict iteratively $M$ future values.
 In order to forecast values for $M$ steps ahead, one should slide a window along $\vec{y}$, including recently predicted values $N+1...M$ into the $Y$ and leaving out the old values. This technique is implemented in **py-ssa-lib** as well.
 
 #### K-Forecasting
-The key difference of this forecasting method compared to L-Forecasting is that it makes use of the eigenvectors ${V}^r_{j=0}$. Let $\underline{V_j} \in R^{K-1}$  be the vectors consisting of all coordinates of the $V_{j}$ excluding the coordinates with indices $Kp$, where $p=0,...,s$. Then we introduce a matrix $Z$. This  matrix comprises $K-1$ values for $s$ time series.
+The key difference of this forecasting method compared to L-Forecasting is that it makes use of the eigenvectors ${V}^r_{j=0}$. Let $\underline{V_j} \in R^{K-1}$  be the vectors consisting of all coordinates of the $V_{j}$ excluding the coordinates with indices $Kp$, where $p=0,...,s$. Then we introduce a vector $Z^i$. Each vector comprises last $K-1$ values for a given time series.
+```math
+Z^i = \begin{bmatrix}
+f^i_{N-K+1} & \dots & f^i_{N-1} \\\
 
+\end{bmatrix}^T
+```
+
+The flattened vectors $Z^i$ form a vertically stacked vector $Z$ of $s$ time series
 ```math
 Z = \begin{bmatrix}
-f^0_{N-K+1} & \dots & f^0_{N-1} \\\
-f^1_{N-K+1} & \dots & f^1_{N-1} \\\
-f^2_{N-K+1} & \dots & f^2_{N-1} \\\
-\vdots & \vdots & \vdots  \\\
-f^s_{N-K+1} & \dots & f^s_{N-1} \\\
+Z^0 \\\
+Z^1\\\
+Z^2 \\\
+\vdots \\\
+Z^s \\\
 \end{bmatrix}
 ```
 
@@ -171,4 +178,3 @@ The resulting vector $\vec{Z}_{N+1}$ contains $s$ values for every time series.
 
 The forecasting values for $M$ steps ahead is very similar to the one in the L-Forecasting, one should slide a window along the horizontal axis of $Z$, including recently predicted values $N+1...M$ into the matrix $Z$ and leaving out the old values. 
 
-**NOTE: this technique _is NOT implemented in py-ssa-lib yet_**
