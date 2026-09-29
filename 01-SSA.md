@@ -1,8 +1,8 @@
 
 ### Construction of Trajectory Matrix 
-One starts the SSA with the construction of trajectory matrix $X$, which columns represent lagged vectors, i.e each columns is a shifted version of the original time series.
+One starts the SSA with the construction of trajectory matrix $X$, which columns represent lagged vectors, i.e each column is a shifted version of the original time series.
 The main parameters here are $N$-the length of the original time series, $L$ - **window size** and $2 \leq L \leq N/2$ and $L \in \mathbb{N} $. 
-Each subseries $[f_i, f_{i+1},...,f_i, f_{i+L-1}]$ for $i=0,1,..N-L$ forms a column vector of the trajectory matrix $X$. Thus, one obtains a trajectory matrix $X$ of a size $L\times N-L+1$(because we start indexing with zero). The difference $K= N-L+1$, hence, denotes the number of column vectors.
+Each subseries $[f_i, f_{i+1},...,f_i, f_{i+L-1}]$ for $i=0,1,..N-L$ forms a column vector of the trajectory matrix $X$. Thus, one obtains a trajectory matrix $X$ of a size $L\times N-L+1$(because we start indexing with zero). The difference $K= N-L+1$ denotes the number of column vectors.
 
 ```math
 X =
@@ -21,7 +21,7 @@ It is clear that the elements of the anti-diagonals are equal. This a **Hankel**
 The second step is to decompose $X$. There exist several options, here we focus on the __SVD decomposition__ and the __Eigendecomposition__.
 1. __SVD Decomposition__
 
-This option is used primarly when the time series is not too long, because SVD is computationally intensive algorithm. It becomes critical especially for the MSSA, where the trajectory matrix becomes extremly high-dimensional, because of  stacking of trajectory matrices for each time series.
+This option is used primarly when the time series is not too long, because SVD is computationally intensive algorithm. It becomes critical especially for the MSSA, where the trajectory matrix becomes extremly high-dimensional, because of stacking of trajectory matrices for each time series.
 The formula for SVD in SSA is defined as follows:
 ```math
 X=U \Sigma V^T
